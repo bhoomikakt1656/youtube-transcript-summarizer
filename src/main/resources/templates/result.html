@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reel — Result</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="card">
+
+  <div class="sprockets">
+    <span th:each="i : ${#numbers.sequence(1,18)}"></span>
+  </div>
+
+  <div class="card-body">
+
+    <!-- ERROR -->
+    <div th:if="${error}">
+
+      <div class="eyebrow">
+        <span class="rec-dot" style="background:#e4572e"></span>
+        Couldn't process that
+      </div>
+
+      <h1>Something went wrong.</h1>
+
+      <div class="error-block" th:text="${error}"></div>
+
+      <a class="back-link" th:href="@{/}">
+        &larr; Try another link
+      </a>
+
+    </div>
+
+
+    <!-- SUCCESS -->
+    <div th:unless="${error}">
+
+      <div class="eyebrow">
+        <span class="rec-dot" style="background:#6fcf97"></span>
+        Video
+        <span th:text="${videoId}"></span>
+      </div>
+
+      <h1>Result</h1>
+
+
+      <!-- ONLY WHEN SUMMARY IS SELECTED -->
+      <div th:if="${summaryResult != null}">
+
+        <p class="section-title">
+          Original Language
+        </p>
+
+        <div class="summary-block"
+             th:text="${summaryResult.originalLanguage}">
+        </div>
+
+
+        <p class="section-title">
+          Translated Transcript
+        </p>
+
+        <div class="summary-block"
+             th:text="${summaryResult.translatedTranscript}">
+        </div>
+
+
+        <p class="section-title">
+          AI Summary
+        </p>
+
+        <div class="summary-block"
+             th:text="${summaryResult.summary}">
+        </div>
+
+
+        <p class="section-title">
+          Key Points
+        </p>
+
+        <div class="summary-block"
+             th:text="${summaryResult.keyPoints}">
+        </div>
+
+
+        <p class="section-title">
+          Conclusion
+        </p>
+
+        <div class="summary-block"
+             th:text="${summaryResult.conclusion}">
+        </div>
+
+      </div>
+
+
+      <!-- ALWAYS SHOW ORIGINAL TRANSCRIPT -->
+
+      <p class="section-title">
+        Original Transcript
+      </p>
+
+      <div class="transcript-block">
+
+        <div class="segment"
+             th:each="seg : ${segments}">
+
+                    <span class="timecode-badge"
+                          th:text="${seg.formattedTime()}">
+                    </span>
+
+          <span th:text="${seg.text()}"></span>
+
+        </div>
+
+      </div>
+
+
+      <a class="back-link" th:href="@{/}">
+        &larr; Summarize another video
+      </a>
+
+    </div>
+
+  </div>
+
+  <div class="sprockets">
+    <span th:each="i : ${#numbers.sequence(1,18)}"></span>
+  </div>
+
+</div>
+
+</body>
+</html>

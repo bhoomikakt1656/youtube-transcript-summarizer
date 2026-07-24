@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reel — YouTube Transcript &amp; Summary</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+  <div class="card">
+    <div class="sprockets">
+      <span th:each="i : ${#numbers.sequence(1, 18)}"></span>
+    </div>
+    <div class="card-body">
+      <div class="eyebrow"><span class="rec-dot"></span> Ready</div>
+      <h1>Paste a video, pick what you need.</h1>
+      <p class="subtitle">Drop in any YouTube link. Get the raw timed transcript, or a short AI summary — your call.</p>
+
+      <form method="post" th:action="@{/process}">
+
+        <label for="youtubeUrl">YouTube URL</label>
+        <input
+                type="url"
+                id="youtubeUrl"
+                name="youtubeUrl"
+                placeholder="https://www.youtube.com/watch?v=..."
+                required>
+
+        <label for="language">Translate & Summarize In</label>
+
+        <input
+                type="text"
+                id="language"
+                name="language"
+                placeholder="English, Kannada, Japanese, Spanish..."
+                value="English"
+                required>
+
+        <div class="choice-group" role="radiogroup">
+
+          <div class="choice">
+            <input
+                    type="radio"
+                    id="action-transcript"
+                    name="action"
+                    value="transcript"
+                    checked>
+
+            <label for="action-transcript">
+              Transcript
+              <span class="desc">
+                    Full timed captions
+                </span>
+            </label>
+          </div>
+
+          <div class="choice">
+            <input
+                    type="radio"
+                    id="action-summarize"
+                    name="action"
+                    value="summarize">
+
+            <label for="action-summarize">
+              Summarize
+              <span class="desc">
+                    AI summary
+                </span>
+            </label>
+          </div>
+
+        </div>
+
+        <button type="submit">
+          Get it
+        </button>
+
+      </form>
+    </div>
+    <div class="sprockets">
+      <span th:each="i : ${#numbers.sequence(1, 18)}"></span>
+    </div>
+  </div>
+</body>
+</html>
